@@ -14,8 +14,10 @@ document.addEventListener('click', function(e){
     else if(e.target.id === 'tweet-btn'){
         handleTweetBtnClick()
     }
+    else if(e.target.dataset.delete){
+        handleDeleteClick(e.target.dataset.delete)
+    }
 })
- 
 function handleLikeClick(tweetId){ 
     const targetTweetObj = tweetsData.filter(function(tweet){
         return tweet.uuid === tweetId
@@ -70,6 +72,18 @@ function handleTweetBtnClick(){
     }
 
 }
+function handleDeleteClick(tweetId){
+    const targetTweetObj = tweetsData.filter(function(tweet){
+        return tweet.uuid === tweetId
+    })[0]
+    
+    const index = tweetsData.indexOf(targetTweetObj)
+    if (index > -1) {   
+        tweetsData.splice(index, 1)
+        render()
+    }
+}
+
 
 function getFeedHtml(){
     let feedHtml = ``
@@ -132,6 +146,11 @@ function getFeedHtml(){
                     data-retweet="${tweet.uuid}"
                     ></i>
                     ${tweet.retweets}
+                </span>
+                <span class="tweet-detail">
+                    <i class="fa-solid fa-trash"
+                        data-delete="${tweet.uuid}">
+                    </i>
                 </span>
             </div>   
         </div>            
